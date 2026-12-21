@@ -72,5 +72,12 @@ docker compose start mc
 ```
 
 ## Players
-Players need the same modpack: import the original export zip into the CurseForge app or Prism Launcher.
-Mod versions must match the server's.
+Players need the same modpack, with the same mod versions as the server.
+1. Run `./make-client-zip.sh` to build `dist/RPG-Craft-client.zip` from `pack/` and `config/`.
+2. Send the zip to players. Rebuild and resend it whenever you change mods or configs.
+3. Players import it:
+   - **CurseForge app**: Minecraft → *Create Custom Profile* → *Import* → pick the zip.
+   - **Prism Launcher**: *Add Instance* → *Import* → pick the zip.
+     Prism may list a few mods it isn't allowed to download. Click each link, download the file, and Prism picks it up.
+4. Give the game 6–8 GB of RAM in the launcher's instance settings.
+5. Use a real Microsoft account, not an offline profile.
