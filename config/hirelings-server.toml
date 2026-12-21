@@ -1,0 +1,197 @@
+[bubbles]
+	#How close (in blocks) a player must be to see thought bubbles or witness a theft.
+	# Default: 16
+	# Range: 1 ~ 128
+	proximityRange = 16
+
+[training]
+	#Days worked in a job to reach Apprentice in it. Levels are per job.
+	# Default: 7
+	# Range: 1 ~ 1000
+	apprenticeDays = 7
+	#Days worked in a job to reach Journeyman in it.
+	# Default: 30
+	# Range: 1 ~ 1000
+	journeymanDays = 30
+	#Days worked in a job to reach Master in it.
+	# Default: 90
+	# Range: 1 ~ 1000
+	masterDays = 90
+	#Every this many days worked in a job, one of that job's stats goes up by 1 (to at most +5).
+	# Default: 3
+	# Range: 1 ~ 1000
+	statGrowthDays = 3
+
+[hiring]
+	#Length of a temp contract for a directly hired local villager, in in-game days.
+	# Default: 3
+	# Range: 1 ~ 30
+	tempContractDays = 3
+
+	#Relative rarity chances when hiring a local villager directly.
+	[hiring.localRarityWeights]
+		# Default: 50
+		# Range: 0 ~ 1000
+		common = 50
+		# Default: 30
+		# Range: 0 ~ 1000
+		uncommon = 30
+		# Default: 8
+		# Range: 0 ~ 1000
+		rare = 8
+		# Default: 12
+		# Range: 0 ~ 1000
+		unlucky = 12
+
+[adverts]
+	#Shortest wait before someone answers an advert, in ticks (24000 = one in-game day).
+	# Default: 6000
+	# Range: 0 ~ 240000
+	minDelayTicks = 6000
+	#Longest wait before someone answers an advert, in ticks. Must be at least minDelayTicks.
+	# Default: 24000
+	# Range: 0 ~ 240000
+	maxDelayTicks = 24000
+	#How many adverts one player can have waiting at once.
+	# Default: 6
+	# Range: 1 ~ 20
+	maxPending = 6
+	#How many in-game days an applicant waits at the Notice Board for an answer before leaving.
+	# Default: 2
+	# Range: 1 ~ 30
+	applicationWaitDays = 2
+
+	[adverts.cheap]
+		#Credits paid from the company bank to post this advert.
+		# Default: 20
+		# Range: 0 ~ 100000
+		feeCredits = 20
+
+		#Relative rarity chances for workers answering this advert.
+		[adverts.cheap.rarityWeights]
+			# Default: 45
+			# Range: 0 ~ 1000
+			common = 45
+			# Default: 20
+			# Range: 0 ~ 1000
+			uncommon = 20
+			# Default: 3
+			# Range: 0 ~ 1000
+			rare = 3
+			# Default: 32
+			# Range: 0 ~ 1000
+			unlucky = 32
+
+	[adverts.standard]
+		#Credits paid from the company bank to post this advert.
+		# Default: 40
+		# Range: 0 ~ 100000
+		feeCredits = 40
+
+		#Relative rarity chances for workers answering this advert.
+		[adverts.standard.rarityWeights]
+			# Default: 50
+			# Range: 0 ~ 1000
+			common = 50
+			# Default: 30
+			# Range: 0 ~ 1000
+			uncommon = 30
+			# Default: 8
+			# Range: 0 ~ 1000
+			rare = 8
+			# Default: 12
+			# Range: 0 ~ 1000
+			unlucky = 12
+
+	[adverts.premium]
+		#Credits paid from the company bank to post this advert.
+		# Default: 75
+		# Range: 0 ~ 100000
+		feeCredits = 75
+
+		#Relative rarity chances for workers answering this advert.
+		[adverts.premium.rarityWeights]
+			# Default: 35
+			# Range: 0 ~ 1000
+			common = 35
+			# Default: 35
+			# Range: 0 ~ 1000
+			uncommon = 35
+			# Default: 25
+			# Range: 0 ~ 1000
+			rare = 25
+			# Default: 5
+			# Range: 0 ~ 1000
+			unlucky = 5
+
+[danger]
+	#Whether zombies (and husks, drowned and zombie villagers) hunt hirelings as they do villagers.
+	#Town Guards are there to stop them.
+	zombiesAttack = true
+
+[areas]
+	#The longest side, in blocks, of an area marked with the Builders Wand.
+	# Default: 128
+	# Range: 8 ~ 512
+	maxSize = 128
+
+[drying]
+	#How long fish or meat takes to dry on a drying rack, in ticks (24000 = one in-game day).
+	# Default: 6000
+	# Range: 20 ~ 240000
+	dryTicks = 6000
+
+[needs]
+	#How much hunger a worker loses per in-game day, out of 100. Gluttons lose 1.5 times as much.
+	# Default: 50.0
+	# Range: 0.0 ~ 1000.0
+	hungerPerDay = 50.0
+	#A worker eats from the lunch they carry once their hunger drops below this (out of 100), and keeps
+	#eating until full.
+	# Default: 25
+	# Range: 1 ~ 100
+	hungryBelow = 25
+	#Hunger restored per point of a food's nutrition (bread has 5, so 5 x 10 = 50).
+	# Default: 10
+	# Range: 1 ~ 100
+	foodValue = 10
+	#How far (in blocks) a hungry worker will walk to reach a Lunchbox (or, when none has food, a Storage
+	#Chest with food in it).
+	# Default: 64
+	# Range: 4 ~ 128
+	lunchboxRange = 64
+	#Morale lost by a worker who is starving (hunger 0) when a new day begins.
+	# Default: 10
+	# Range: 0 ~ 100
+	starvingMoralePenalty = 10
+	#Whether hirelings take fall damage. Off by default: falls (off ledges, ladders and scaffolding
+	#while working) were killing them.
+	hirelingFallDamage = false
+
+[thieves]
+	#Average number of items a worker with the Thief trait pockets per in-game day, when near a
+	#Lunchbox or Storage Chest. Rolled 20 times a day at scattered moments so the player has a fair
+	#chance to see it. 20 means a theft about every in-game hour (handy for testing).
+	# Default: 0.3
+	# Range: 0.0 ~ 20.0
+	theftsPerDay = 0.3
+	#How close (in blocks) a thief must be to a Lunchbox or Storage Chest to steal from it.
+	# Default: 6
+	# Range: 1 ~ 16
+	storageRange = 6
+	#Chance that a nearby hireling who can see the theft reports it. A report is suspicion, not proof.
+	#The player sees every theft that happens within the bubble proximity range and line of sight.
+	# Default: 0.35
+	# Range: 0.0 ~ 1.0
+	crewWitnessChance = 0.35
+	#Morale every other crew member loses when a hireling is fired on reports alone (not caught in the act).
+	# Default: 5
+	# Range: 0 ~ 100
+	unfairFiringMorale = 5
+
+[equipment]
+	#How far (in blocks) from a worker the Equipment tab looks for the owner's Storage Chest, which is
+	#the crew's shared supply chest: upgrades come out of it and anything taken off goes back in.
+	# Default: 96
+	# Range: 8 ~ 512
+	supplyRange = 96

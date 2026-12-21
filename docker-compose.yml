@@ -1,0 +1,76 @@
+# RPG Craft (NeoForge 1.21.1) server
+# Tunable values live in .env (created by setup.sh from .env.example).
+
+services:
+  mc:
+    image: itzg/minecraft-server:java21
+    container_name: rpgcraft
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    stop_grace_period: 2m          # give the world time to save on shutdown
+    ports:
+      - "25565:25565"              # Minecraft (TCP). RCON is NOT exposed.
+    environment:
+      EULA: "TRUE"
+      UID: ${UID:-1000}
+      GID: ${GID:-1000}
+      TZ: ${TZ:-Etc/UTC}
+
+      # --- Modpack: install NeoForge + all mods from the CurseForge manifest ---
+      TYPE: AUTO_CURSEFORGE
+      CF_SLUG: custom              # unpublished pack -> "custom" slug + local manifest
+      CF_MODPACK_MANIFEST: /pack/manifest.json
+      CF_EXCLUDE_MODS: ${CF_EXCLUDE_MODS:-}       # extra client-only mods to skip
+      CF_FORCE_INCLUDE_MODS: ${CF_FORCE_INCLUDE_MODS:-}
+      CF_FORCE_SYNCHRONIZE: "true" # re-evaluate excludes/includes on every start
+
+      # --- Configs: ./config is copied into /data/config on every start ---
+      # "false" = the repo version always wins over what's on the server.
+      SYNC_SKIP_NEWER_IN_DESTINATION: "false"
+
+      # --- JVM ---
+      INIT_MEMORY: ${INIT_MEMORY:-2G}
+      MAX_MEMORY: ${MAX_MEMORY:-7G}
+      USE_AIKAR_FLAGS: "true"
+
+      # --- server.properties ---
+      MOTD: ${MOTD:-RPG Craft}
+      DIFFICULTY: ${DIFFICULTY:-normal}
+      MAX_PLAYERS: ${MAX_PLAYERS:-10}
+      VIEW_DISTANCE: ${VIEW_DISTANCE:-10}
+      SIMULATION_DISTANCE: ${SIMULATION_DISTANCE:-8}
+      ALLOW_FLIGHT: "TRUE"         # RPG mods (spells, dashes, mounts) get kicked otherwise
+      ONLINE_MODE: "TRUE"
+      SPAWN_PROTECTION: "0"
+
+      # --- Access ---
+      ENABLE_WHITELIST: ${ENABLE_WHITELIST:-false}
+      WHITELIST: ${WHITELIST:-}
+      OPS: ${OPS:-}
+
+      # --- RCON (internal only: used by rcon-cli and the backup container) ---
+      ENABLE_RCON: "true"
+      RCON_PASSWORD: ${RCON_PASSWORD:?run ./setup.sh first (RCON_PASSWORD missing in .env)}
+    volumes:
+      - ./data:/data               # world, mods, logs... (not in git)
+      - ./pack:/pack:ro
+      - ./config:/config:ro
+
+  backups:
+    image: itzg/mc-backup
+    container_name: rpgcraft-backups
+    restart: unless-stopped
+    depends_on:
+      - mc
+    environment:
+      RCON_HOST: mc
+      RCON_PASSWORD: ${RCON_PASSWORD}
+      BACKUP_INTERVAL: ${BACKUP_INTERVAL:-6h}
+      PRUNE_BACKUPS_DAYS: ${PRUNE_BACKUPS_DAYS:-7}
+      INITIAL_DELAY: 15m           # first modded start is slow
+      EXCLUDES: "*.jar,cache,logs,libraries,.cache"
+      TZ: ${TZ:-Etc/UTC}
+    volumes:
+      - ./data:/data:ro
+      - ./backups:/backups

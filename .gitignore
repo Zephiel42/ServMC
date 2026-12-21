@@ -1,0 +1,6 @@
+# secrets / per-server settings
+.env
+
+# everything the server generates: world, mods, libraries, logs
+data/
+backups/
