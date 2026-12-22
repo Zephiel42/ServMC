@@ -2,8 +2,8 @@
 .env
 
 # everything the server generates: world, mods, libraries, logs
-data/
-backups/
+/data/
+/backups/
 
 # built client modpack (rebuild with ./make-client-zip.sh)
-dist/
+/dist/
