@@ -61,7 +61,12 @@ NeoForge copies `defaultconfigs/` only when a **new** world is created.
   2. Add the slug to `CF_EXCLUDE_MODS` in `.env`.
   3. Run `docker compose up -d`.
 - **Not enough memory**: raise `MAX_MEMORY` in `.env`. Leave room for the website and the OS.
-- **Reset the world** (destructive): `docker compose down && rm -rf data/world && docker compose up -d`
+- **Reset the world** (destructive): `docker compose down && rm -rf data/world && mkdir data/world && docker compose up -d`
+  Always recreate `data/world` yourself before starting. Otherwise Docker creates it owned by root (because `datapacks/` is mounted inside it) and the server can't save.
+
+## Datapacks
+`datapacks/` is mounted into the world's `datapacks` folder.
+- `artificers-fix`: Artificers 1.20.0 lists a removed item (`flaming_metal_jacket`) in its `artificers:ammo` tag. That empties the tag, so the Arrow Bundle of Plenty accepts nothing. This pack replaces the tag with plain arrows.
 
 ## Restoring a backup
 ```bash

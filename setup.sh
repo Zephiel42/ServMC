@@ -48,7 +48,7 @@ else
 fi
 
 # --- 3. Folders owned by the current user (the container runs as UID/GID) ----
-mkdir -p data backups
+mkdir -p data/world backups   # data/world must exist before Docker mounts datapacks/ into it
 
 # --- 4. Port check -------------------------------------------------------------
 if command -v ss >/dev/null && ss -ltn 2>/dev/null | grep -q ':25565 '; then

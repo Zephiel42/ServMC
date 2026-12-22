@@ -56,6 +56,7 @@ services:
       - ./data:/data               # world, mods, logs... (not in git)
       - ./pack:/pack:ro
       - ./config:/config:ro
+      - ./datapacks:/data/world/datapacks:ro   # our fix datapacks (see datapacks/)
 
   backups:
     image: itzg/mc-backup

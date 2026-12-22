@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Fix: Artificers 1.20.0 ammo tag references a removed item (flaming_metal_jacket), which empties the tag and breaks the Arrow Bundle of Plenty"
+  }
+}
